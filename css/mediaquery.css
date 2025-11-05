@@ -1,0 +1,306 @@
+@charset "UTF-8";
+
+/* ===========================================================
+   MEDIA QUERY — ROSA • Unhas e Cabelo
+   Estrutura adaptada aos breakpoints padrão do projeto
+   =========================================================== */
+
+/* ------------------------------
+   IMPRESSÃO
+------------------------------ */
+@media print {
+  * {
+    font-family: 'Courier New', Courier, monospace;
+  }
+}
+
+/* ------------------------------
+   PEQUENAS TELAS (até 768px)
+------------------------------ */
+@media screen and (max-width: 768px) {
+  /* MENU HAMBURGUER */
+  .main-nav {
+    position: relative;
+  }
+  .nav-list a {
+    color: var(--texto, #333);
+    padding: 10px 0;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .btn-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  .btn-burger span {
+    height: 3px;
+    width: 100%;
+    background: var(--rosa-escuro, #c085a5);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+
+  /* Efeito ao abrir */
+  .btn-burger[aria-expanded="true"] span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+  }
+  .btn-burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .btn-burger[aria-expanded="true"] span:nth-child(3) {
+    transform: rotate(-45deg) translate(4px, -4px);
+  }
+
+  /* MENU recolhido no mobile */
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    width: 220px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .main-nav.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .main-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .main-nav a {
+    color: #444;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .main-nav a:hover {
+    color: var(--rosa-escuro, #c085a5);
+  }
+
+  /* GRID E LAYOUT MOBILE */
+  .hero-grid,
+  .about-grid,
+  .booking-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox .nav-btn { 
+    font-size: 32px;
+    padding: 6px 10px;
+  }
+  .lightbox .close-btn { 
+    font-size: 26px;
+  }
+  .lightbox .caption { 
+    font-size: 0.9em;
+    max-width: 90%; }
+  
+  @keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+}
+
+/* ------------------------------
+   TABLET (768px até 992px)
+------------------------------ */
+@media screen and (min-width: 768px) and (max-width: 992px) {
+  .btn-burger {
+    display: none;
+  }
+
+  .main-nav {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    width: auto;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .insta-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr 320px;
+    align-items: start;
+  }
+
+  .form .row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .about-photo img {
+    margin: 0 auto;
+  }
+
+  .footer-map h5 {
+    font-size: 1.3rem; /* 🔹 Ainda maior em telas médias+ */
+  }
+}
+
+/* ------------------------------
+   DESKTOP (992px até 1200px)
+------------------------------ */
+@media screen and (min-width: 992px) and (max-width: 1200px) {
+  .btn-burger {
+    display: none;
+  }
+
+  .main-nav {
+    position: static;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: 22px;
+    padding: 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 440px;
+  }
+
+  .hero-content h2 {
+    font-size: 38px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr; /* imagem + texto */
+    align-items: center;
+    gap: 32px;
+  }
+
+  .about-photo {
+    justify-self: center;
+  }
+
+  .about-text {
+    text-align: left;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 200px 200px;
+  }
+
+  .brand-logo {
+    width: 70px;
+  }
+
+   .footer-map h5 {
+    font-size: 1.3rem; /* 🔹 Ainda maior em telas médias+ */
+  }
+}
+
+/* ------------------------------
+   GRANDES TELAS (acima de 1200px)
+------------------------------ */
+@media screen and (min-width: 1200px) {
+  .main-nav {
+    display: block;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 520px;
+  }
+
+  .container {
+    max-width: 1280px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr; /* imagem + texto */
+    align-items: center;
+    gap: 32px;
+  }
+
+  .about-photo {
+    justify-self: center;
+  }
+
+  .about-text {
+    text-align: left;
+  }
+
+  .footer-map iframe {
+    max-width: 420px;
+    height: 200px;
+  }
+
+  .footer-map h5 {
+    font-size: 1.4rem; /* 🔹 Mais destaque em desktop */
+    color: var(--rosa-escuro);
+  }
+}
